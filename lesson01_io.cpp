@@ -1,3 +1,7 @@
+//
+// Created by bilibili_CR on 2026/12/23.
+//
+
 // lesson01_io.cpp —— 第一课：scanf/printf 换成 cin/cout，顺便认识 std
 //
 // std 是 C++ 标准库的命名空间（namespace）。标准库里的名字全在 std 里，
@@ -14,7 +18,6 @@
 int main()
 {
     int n;
-    std::cout << "要输入几个整数？";
     std::cin >> n;
 
     // vector 会自己扩容，push_back 就是往末尾塞一个
@@ -35,7 +38,6 @@ int main()
     }
 
     std::string name;
-    std::cout << "你叫什么？";
     std::cin >> name;
 
     // cout 连着用 << 串起来，不用写 %d、%s 占位符

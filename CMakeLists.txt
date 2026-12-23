@@ -13,10 +13,12 @@ else()
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-# ======== 每个带 main() 的 .cpp 是一个独立程序 ========
-# 新增一课：在项目根目录建 lessonXX_名字.cpp，在下面照抄一行：
-#   add_executable(lessonXX_名字 lessonXX_名字.cpp)
-# 存盘后点 CLion 右下角弹出的 Reload CMake Project（或 Tools > CMake > Reload）
-
-add_executable(Cpplearning main.cpp)          # 原来的 Hello World
-add_executable(lesson01_io lesson01_io.cpp)   # 第一课：cin / cout / string / vector
+# ======== 根目录下每个 lesson*.cpp 自动编译成独立程序 ========
+# 新增一课：在项目根目录建 lessonXX_名字.cpp（必须自带 main），
+# 存盘后点 CLion 右下角弹出的 Reload CMake Project，文件名即 target 名。
+# 注意：根目录的 lesson*.cpp 必须各自带 main()；不带 main 的代码放子目录或 .h。
+file(GLOB LESSON_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/lesson*.cpp")
+foreach(src ${LESSON_SOURCES})
+    get_filename_component(name ${src} NAME_WE)
+    add_executable(${name} ${src})
+endforeach()
