@@ -17,5 +17,14 @@ int main()
         nums.push_back(x);
     }
 
+    int best = nums[0];
+    for (int x : nums)
+    {
+        if (x > best)
+        {
+            best = x;
+        }
+    }
+    std::cout << best << '\n';
 
 }
